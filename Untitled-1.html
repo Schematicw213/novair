@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novair — Projet Téléphones Solidaires</title>
+  <style>
+    :root{
+      --bg:#0a0a0a;
+      --card:#1a1a1a;
+      --text:#e5e5e5;
+      --muted:#9ca3af;
+      --accent:#00aaff;
+    }
+    *{box-sizing:border-box; margin:0; padding:0; transition:all 0.3s ease}
+    body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; -webkit-font-smoothing:antialiased}
+
+    header.hero{
+      position:relative;
+      text-align:center;
+      padding:120px 20px;
+      background:#000; /* fond noir propre */
+      overflow:hidden;
+    }
+    header.hero::after{
+      content:''; 
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.6);
+      z-index:0;
+    }
+    header.hero .logo{
+      width:300px;
+      max-width:80%;
+      margin-bottom:20px;
+      position:relative;
+      z-index:2;
+    }
+    header.hero h1{
+      position:relative;
+      font-size:clamp(28px,5vw,50px);
+      font-weight:700;
+      letter-spacing:1.5px;
+      color:#fff;
+      z-index:2;
+      opacity:0;
+      transform:translateY(40px);
+      animation:fadeInUp 1s forwards;
+    }
+
+    main{max-width:1100px; margin:60px auto; padding:0 20px; display:grid; gap:60px}
+    section{padding:30px; background:var(--card); border:1px solid #1f1f1f; border-radius:12px; opacity:0; transform:translateY(30px)}
+    section.visible{opacity:1; transform:translateY(0); transition:all 0.8s ease-out}
+
+    h2{font-size:24px; font-weight:600; margin-bottom:18px; letter-spacing:0.5px; color:#fff; text-transform:uppercase}
+    h3{font-size:18px; font-weight:500; margin-bottom:8px; color:#fff}
+    p{margin-bottom:14px; font-size:15px; color:var(--muted)}
+
+    .grid{display:grid; gap:28px}
+    .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .roles{display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .role{padding:24px; border:1px solid #2a2a2a; border-radius:10px; background:#121212; cursor:pointer; transition:all 0.3s ease}
+    .role:hover{transform:scale(1.05); box-shadow:0 0 20px var(--accent)}
+
+    .timeline{position:relative; padding-left:30px; border-left:2px solid var(--accent); display:grid; gap:28px}
+    .timeline div{position:relative}
+    .timeline div::before{
+      content:''; position:absolute; left:-12px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--accent)}
+
+    .values{display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .value{background:#121212; padding:24px; border-radius:12px; border:1px solid #2a2a2a; cursor:pointer; transition:all 0.3s ease}
+    .value:hover{transform:scale(1.05); box-shadow:0 0 20px var(--accent)}
+
+    .gallery{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .gallery img{width:100%; border-radius:10px; border:1px solid #222; display:block; transition:all 0.3s ease; cursor:pointer}
+    .gallery img:hover{transform:scale(1.03); box-shadow:0 0 15px var(--accent)}
+
+    footer{max-width:1100px; margin:60px auto 20px; padding:20px; font-size:14px; color:var(--muted); text-align:center; border-top:1px solid #1f1f1f; padding-top:20px}
+
+    @keyframes fadeInUp{
+      to{opacity:1; transform:translateY(0)}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="logo-novair.png" alt="Logo Novair" class="logo">
+    <h1>Projet Téléphones Solidaires</h1>
+  </header>
+
+  <main>
+    <section class="anim-section">
+      <h2>Cahier des charges</h2>
+      <p><strong>Équipe :</strong> Oger Samuel, Leclercq Evan, Refouni Mohammed et Hanquart Ethan.</p>
+      <p><strong>Objectif :</strong> collecter des téléphones usagés ou hors d'usage, les réparer puis les redistribuer via des associations à des personnes en difficulté.</p>
+    </section>
+
+    <section class="anim-section">
+      <h2>Étapes du projet</h2>
+      <div class="timeline">
+        <div>
+          <h3>Collecte</h3>
+          <p>Récupération de téléphones auprès de particuliers, entreprises et partenaires.</p>
+        </div>
+        <div>
+          <h3>Réparation</h3>
+          <p>Diagnostic, réparation et remise en état fonctionnel des téléphones.</p>
+        </div>
+        <div>
+          <h3>Distribution</h3>
+          <p>Remise aux associations partenaires pour un usage solidaire et vital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="anim-section">
+      <h2>Valeurs & Vision</h2>
+      <div class="values">
+        <div class="value">
+          <h3>Solidarité</h3>
+          <p>Donner une seconde vie aux téléphones pour aider ceux qui en ont le plus besoin.</p>
+        </div>
+        <div class="value">
+          <h3>Écologie</h3>
+          <p>Réduire les déchets électroniques et prolonger la durée de vie du matériel.</p>
+        </div>
+        <div class="value">
+          <h3>Innovation</h3>
+          <p>Créer un modèle reproductible de récupération et redistribution.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="anim-section">
+      <h2>Rôles</h2>
+      <div class="roles">
+        <div class="role">
+          <h3>Oger Samuel</h3>
+          <p>📞 Contact avec les entreprises (partenariats, relances, organisation des collectes).</p>
+        </div>
+        <div class="role">
+          <h3>Hanquart Ethan</h3>
+          <p>🔧 Réparation et diagnostic des téléphones.</p>
+        </div>
+        <div class="role">
+          <h3>Refouni Mohammed</h3>
+          <p>🔩 Assistance à la réparation et tests fonctionnels.</p>
+        </div>
+        <div class="role">
+          <h3>Leclercq Evan</h3>
+          <p>📦 Rangement et préparation du matériel destiné aux associations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="anim-section">
+      <h2>Galerie</h2>
+      <div class="gallery">
+        <img src="https://www.chronodisk-recuperation-de-donnees.fr/wp-content/webp-express/webp-images/uploads/2022/03/donnees-telephone-ecran-casse-1024x682.jpeg.webp" alt="Téléphones réparés">
+        <img src="https://usta-info.fr/wp-content/uploads/2020/03/reparation-telephone-bayonne.jpg" alt="Atelier réparation">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="Téléphone prêt à l'emploi">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projet Novair .</p>
+    <p>© 2025 Novair — Tous droits réservés</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.anim-section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.2});
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
